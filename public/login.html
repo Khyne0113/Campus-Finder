@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Institutional Sign In — Campus Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="layout.css" />
+    <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+    <main class="login-viewport">
+        <div class="login-card">
+            <!-- Brand Header -->
+            <div class="login-brand">
+                <div class="brand-logo" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b101d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                        <path d="M20 3v4" />
+                        <path d="M22 5h-4" />
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title-row">
+                        <h1>Campus Finder</h1>
+                        <span class="ml-badge">CSUCC Portal</span>
+                    </div>
+                    <p>NLP Item Classification &amp; Similarity Engine</p>
+                </div>
+            </div>
+
+            <div class="login-heading">
+                <h2>Institutional Sign In</h2>
+                <p>Restricted to verified Caraga State University Cabadbaran Campus (<strong>@csucc.edu.ph</strong>) accounts.</p>
+            </div>
+
+            <!-- Alert Banner -->
+            <div id="loginAlert" class="login-alert hidden" role="alert"></div>
+
+            <!-- Step 1: Institutional Email Form -->
+            <form id="emailStepForm">
+                <div class="form-group">
+                    <label class="field-label" for="institutionalEmail">INSTITUTIONAL EMAIL *</label>
+                    <div class="email-input-group">
+                        <input type="text"
+                               id="institutionalEmail"
+                               class="text-input"
+                               placeholder="juan.delacruz"
+                               autocomplete="username"
+                               required />
+                        <span class="domain-suffix">@csucc.edu.ph</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="field-label" for="studentIdInput">STUDENT / EMPLOYEE ID *</label>
+                    <input type="text"
+                           id="studentIdInput"
+                           class="text-input"
+                           placeholder="e.g. 2023-10482"
+                           required />
+                </div>
+
+                <button type="submit" class="btn-primary-full">
+                    <span>Send 6-Digit Campus Verification Code</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
+                </button>
+            </form>
+
+            <!-- Step 2: 6-Digit OTP Verification Form -->
+            <form id="otpStepForm" class="hidden">
+                <div class="otp-info-box">
+                    <span id="otpTargetLabel">Code sent to <strong>user@csucc.edu.ph</strong></span>
+                    <span id="demoOtpHint" class="demo-pin-badge">Check Inbox (5m TTL)</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="field-label" for="otpInput">ENTER 6-DIGIT VERIFICATION PIN *</label>
+                    <input type="text"
+                           id="otpInput"
+                           class="text-input otp-field"
+                           maxlength="6"
+                           inputmode="numeric"
+                           placeholder="••••••"
+                           required />
+                </div>
+
+                <button type="submit" class="btn-primary-full">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                    <span>Verify &amp; Enter Portal</span>
+                </button>
+
+                <button type="button" id="backToEmailBtn" class="btn-ghost-full">
+                    ← Change @csucc.edu.ph Email
+                </button>
+            </form>
+
+            <p class="login-footer-note" style="margin-top: 22px;">
+                Protected by institutional domain enforcement. Non-CSUCC email addresses are automatically blocked.
+            </p>
+        </div>
+    </main>
+
+    <script src="login.js"></script>
+</body>
+</html>

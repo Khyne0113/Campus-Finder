@@ -1,0 +1,63 @@
+/* Archive Specific Styles */
+.archive-badge {
+    background: rgba(52, 211, 153, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.archive-card-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    margin-bottom: 16px;
+}
+
+/* Checkbox slot width */
+.checkbox-slot {
+    width: 0px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.archive-card-wrapper.selection-active {
+    gap: 14px;
+}
+
+    .archive-card-wrapper.selection-active .checkbox-slot {
+        width: 32px;
+    }
+
+/* Checkbox styling */
+.archive-checkbox {
+    width: 22px;
+    height: 22px;
+    accent-color: #10b981;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.archive-card-wrapper .report-card {
+    flex: 1;
+    margin-bottom: 0;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transform: translateX(0);
+    opacity: 1;
+}
+
+    /* Smooth Rightward Slide Animation Class upon Deletion */
+    .archive-card-wrapper .report-card.deleting-slide-right {
+        transform: translateX(105%) !important;
+        opacity: 0 !important;
+    }
+
+    .archive-card-wrapper .report-card:hover {
+        border-color: rgba(52, 211, 153, 0.4);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }

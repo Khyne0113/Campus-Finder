@@ -1,0 +1,9 @@
+.vs/
+__pycache__/
+*.pyc
+.env
+image_dataset/
+_roboflow_extracted/
+*.mp4
+*.csv
+*.joblib

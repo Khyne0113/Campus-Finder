@@ -1,0 +1,787 @@
+.hidden {
+    display: none !important;
+}
+
+/* --- Report Form Wrapper & Card --- */
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 720px;
+    background-color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.form-header-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background-color: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #818cf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.form-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.form-subtitle {
+    font-size: 0.82rem;
+    color: #8b98b0;
+    margin-top: 3px;
+}
+
+/* --- Form Fields --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.field-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.label-row .field-label {
+    margin-bottom: 0;
+}
+
+.label-accent {
+    color: #818cf8;
+}
+
+/* --- Lost / Found Toggle --- */
+.type-toggle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.type-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    background-color: #0b101d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+    .type-btn:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+    }
+
+    .type-btn.active-lost {
+        background-color: rgba(244, 63, 94, 0.16);
+        border-color: #f43f5e;
+        color: #fda4af;
+    }
+
+    .type-btn.active-found {
+        background-color: rgba(16, 185, 129, 0.16);
+        border-color: #10b981;
+        color: #6ee7b7;
+    }
+
+/* --- Inputs, Textarea & Select --- */
+.text-input,
+.textarea-input,
+.select-input {
+    width: 100%;
+    background-color: #0b101d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+        color: #64748b;
+    }
+
+    .text-input:focus,
+    .textarea-input:focus,
+    .select-input:focus {
+        outline: none;
+        border-color: #5b5be6;
+        box-shadow: 0 0 0 3px rgba(91, 91, 230, 0.18);
+    }
+
+.textarea-input {
+    resize: vertical;
+    min-height: 104px;
+    line-height: 1.5;
+}
+
+.ml-classify-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    color: #a5b4fc;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+    .ml-classify-btn:hover,
+    .ml-classify-btn.is-active {
+        background-color: rgba(99, 102, 241, 0.28);
+        color: #ffffff;
+    }
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-input {
+    appearance: none;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.select-chevron {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b98b0;
+    pointer-events: none;
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* --- Photo Upload Dropzone --- */
+.dropzone {
+    display: block;
+    background-color: #0b101d;
+    border: 1.5px dashed rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 26px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+    .dropzone:hover,
+    .dropzone.drag-over {
+        border-color: #5b5be6;
+        background-color: rgba(91, 91, 230, 0.06);
+    }
+
+.upload-icon {
+    color: #8b98b0;
+    margin-bottom: 8px;
+}
+
+.dropzone-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.dropzone-sub {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.selected-file-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #a5b4fc;
+}
+
+/* --- Submit CTA --- */
+.submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 20px;
+    background-color: #5b5be6;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(91, 91, 230, 0.4);
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+    .submit-btn:hover {
+        background-color: #4f46e5;
+    }
+
+    .submit-btn:active {
+        transform: translateY(1px);
+    }
+
+@media (max-width: 680px) {
+    .type-toggle-grid,
+    .two-col-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+}
+
+/* ==========================================================================
+   Report Form Styles & Animations (report.css)
+   ========================================================================== */
+
+/* --- Keyframe Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardPulseGlow {
+    0% {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    50% {
+        box-shadow: 0 20px 48px rgba(91, 91, 230, 0.15);
+    }
+
+    100% {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+}
+
+@keyframes spinIcon {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- Report Form Wrapper & Card --- */
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 720px;
+    background-color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    animation: cardPulseGlow 6s ease-in-out infinite;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+    .form-card:hover {
+        border-color: rgba(91, 91, 230, 0.25);
+    }
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.form-header-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background-color: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #818cf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+    .form-header-icon:hover {
+        transform: rotate(8deg) scale(1.05);
+        background-color: rgba(99, 102, 241, 0.22);
+    }
+
+.form-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+}
+
+.form-subtitle {
+    font-size: 0.82rem;
+    color: #8b98b0;
+    margin-top: 3px;
+}
+
+/* --- Form Fields --- */
+.form-group {
+    margin-bottom: 20px;
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+    .form-group:nth-child(1) {
+        animation-delay: 0.05s;
+    }
+
+    .form-group:nth-child(2) {
+        animation-delay: 0.1s;
+    }
+
+    .form-group:nth-child(3) {
+        animation-delay: 0.15s;
+    }
+
+    .form-group:nth-child(4) {
+        animation-delay: 0.2s;
+    }
+
+    .form-group:nth-child(5) {
+        animation-delay: 0.25s;
+    }
+
+.label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.field-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.label-row .field-label {
+    margin-bottom: 0;
+}
+
+.label-accent {
+    color: #818cf8;
+}
+
+/* --- Lost / Found Toggle --- */
+.type-toggle-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.type-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    background-color: #0b101d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    .type-btn:hover {
+        border-color: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .type-btn:active {
+        transform: translateY(1px);
+    }
+
+    .type-btn.active-lost {
+        background-color: rgba(244, 63, 94, 0.16);
+        border-color: #f43f5e;
+        color: #fda4af;
+        box-shadow: 0 4px 12px rgba(244, 63, 94, 0.2);
+    }
+
+    .type-btn.active-found {
+        background-color: rgba(16, 185, 129, 0.16);
+        border-color: #10b981;
+        color: #6ee7b7;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    }
+
+/* --- Inputs, Textarea & Select --- */
+.text-input,
+.textarea-input,
+.select-input {
+    width: 100%;
+    background-color: #0b101d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+    .text-input::placeholder,
+    .textarea-input::placeholder {
+        color: #64748b;
+    }
+
+    .text-input:hover,
+    .textarea-input:hover,
+    .select-input:hover {
+        border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .text-input:focus,
+    .textarea-input:focus,
+    .select-input:focus {
+        outline: none;
+        border-color: #5b5be6;
+        box-shadow: 0 0 0 3px rgba(91, 91, 230, 0.2);
+        background-color: rgba(11, 16, 29, 0.8);
+    }
+
+.textarea-input {
+    resize: vertical;
+    min-height: 104px;
+    line-height: 1.5;
+}
+
+.ml-classify-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    color: #a5b4fc;
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+    .ml-classify-btn:hover {
+        background-color: rgba(99, 102, 241, 0.28);
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .ml-classify-btn:active {
+        transform: translateY(0);
+    }
+
+    .ml-classify-btn.is-active svg {
+        animation: spinIcon 0.8s linear infinite;
+    }
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-input {
+    appearance: none;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.select-chevron {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8b98b0;
+    pointer-events: none;
+    transition: transform 0.2s ease;
+}
+
+.select-input:focus ~ .select-chevron {
+    transform: translateY(-50%) rotate(180deg);
+    color: #818cf8;
+}
+
+.two-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+/* --- Photo Upload Dropzone --- */
+.dropzone {
+    display: block;
+    background-color: #0b101d;
+    border: 1.5px dashed rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    padding: 26px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+    .dropzone:hover,
+    .dropzone.drag-over {
+        border-color: #5b5be6;
+        background-color: rgba(91, 91, 230, 0.08);
+        transform: scale(1.01);
+    }
+
+.upload-icon {
+    color: #8b98b0;
+    margin-bottom: 8px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.dropzone:hover .upload-icon {
+    transform: translateY(-3px);
+    color: #818cf8;
+}
+
+.dropzone-title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.dropzone-sub {
+    font-size: 0.72rem;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.selected-file-name {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #a5b4fc;
+    animation: fadeInUp 0.3s ease forwards;
+}
+
+/* --- Submit CTA --- */
+.submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 13px 20px;
+    background-color: #5b5be6;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(91, 91, 230, 0.4);
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+    .submit-btn:hover {
+        background-color: #4f46e5;
+        box-shadow: 0 6px 20px rgba(91, 91, 230, 0.6);
+        transform: translateY(-2px);
+    }
+
+    .submit-btn:active {
+        transform: translateY(1px);
+        box-shadow: 0 2px 8px rgba(91, 91, 230, 0.4);
+    }
+
+@media (max-width: 680px) {
+    .type-toggle-grid,
+    .two-col-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+}
+
+/* ==========================================================================
+   Report Item View Animations & Custom Modal Styles
+   ========================================================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.form-wrapper {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.form-card {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .form-card:hover {
+        border-color: rgba(91, 91, 230, 0.22);
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+    }
+
+/* Custom UI Modal Animation */
+#customModal[aria-hidden="false"] {
+    animation: fadeInUp 0.25s ease forwards;
+}
+
+    #customModal[aria-hidden="false"] > div {
+        animation: modalScaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+/* Dropzone interactive animation */
+.dropzone {
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+    .dropzone:hover {
+        border-color: rgba(91, 91, 230, 0.4);
+        background-color: rgba(91, 91, 230, 0.04);
+    }
+
+    .dropzone.drag-over {
+        border-color: #5b5be6;
+        background-color: rgba(91, 91, 230, 0.08);
+        transform: scale(1.01);
+    }
+
+/* Form inputs & buttons transition */
+.text-input, .textarea-input, .select-input {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.submit-btn {
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 16px rgba(91, 91, 230, 0.3);
+}
+
+    .submit-btn:hover {
+        background-color: #4f46e5;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(91, 91, 230, 0.5);
+    }
+
+    .submit-btn:active {
+        transform: translateY(1px);
+    }
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-input {
+    position: relative;
+    z-index: 2;
+}
+
+.select-chevron {
+    pointer-events: none;
+    z-index: 3;
+}

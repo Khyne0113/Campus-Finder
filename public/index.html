@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Portal — Campus Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="layout.css" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- Shared Navbar & Metrics Grid (Injected from navbar.html via layout.js) -->
+  <div id="navbar-slot"></div>
+
+  <main class="main-container">
+
+    <!-- Search & Filter Toolbar -->
+    <section class="filter-bar">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" placeholder="Search by keywords, location, or title...">
+      </div>
+
+      <div class="filter-dropdowns">
+        <div class="select-wrap">
+          <select>
+            <option>All Types (Lost &amp; Found)</option>
+            <option>Lost Items</option>
+            <option>Found Items</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <select>
+            <option>All Categories</option>
+            <option>Electronics &amp; Tech</option>
+            <option>ID Cards, Wallets &amp; Keys</option>
+            <option>Bags &amp; Backpacks</option>
+            <option>Books &amp; Academic Materials</option>
+            <option>Clothing &amp; Wearables</option>
+            <option>Drinkware &amp; Personal Gear</option>
+          </select>
+        </div>
+        <div class="select-wrap">
+          <select>
+            <option>All Statuses</option>
+            <option>Active</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Item Portal Display Grid (Dynamically Populated from Supabase) -->
+    <section class="portal-grid">
+      <!-- Cards will be injected dynamically by index.js -->
+    </section>
+
+    <!-- View Item Details Modal (Image Removed & Location Hidden for Privacy) -->
+    <div id="itemDetailModal" class="item-modal-backdrop" aria-hidden="true">
+        <div class="item-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalItemTitle">
+            <div class="item-modal-body">
+                <div class="item-modal-header">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <span id="modalItemType" class="pill-type pill-lost">Lost</span>
+                        <span id="modalItemId" class="pill-id">REP-1001</span>
+                        <h2 id="modalItemTitle" style="margin-left: 4px;">Item Title</h2>
+                    </div>
+                    <!-- Top-Right Close Button -->
+                    <button type="button" id="closeItemModalBtn" class="icon-close" aria-label="Close">&times;</button>
+                </div>
+
+                <div class="card-tags">
+                    <span id="modalItemCategory" class="cat-tag">Electronics &amp; Tech</span>
+                    <span id="modalItemScore" class="ai-score">AI Score: 95%</span>
+                </div>
+
+                <!-- Framed Text Box for Item Description -->
+                <div class="modal-desc-box">
+                    <span class="meta-box-label">ITEM DESCRIPTION</span>
+                    <p id="modalItemDesc" class="item-modal-desc"></p>
+                </div>
+
+                <div class="item-modal-meta-grid">
+                    <div class="meta-box">
+                        <span class="meta-box-label">CAMPUS LOCATION</span>
+                        <strong id="modalItemLocation" style="color: #8b98b0;">Hidden (CSUCC Campus Area)</strong>
+                    </div>
+                    <div class="meta-box">
+                        <span class="meta-box-label">REPORTED DATE &amp; TIME</span>
+                        <strong id="modalItemDateTime">Nov 19, 2026 &bull; 02:30 PM</strong>
+                    </div>
+                </div>
+
+                <!-- Status Banner / Mutual Contact Unlock Banner -->
+                <div id="modalHandshakeStatus" style="display:none; padding:12px 14px; border-radius:10px; font-size:0.83rem; line-height:1.5;"></div>
+
+                <!-- Verification Handshake Form Drawer -->
+                <div id="modalVerifyDrawer" class="verify-drawer" style="display:none;">
+                    <h4 id="modalVerifyTitle">OWNERSHIP VERIFICATION REQUEST</h4>
+                    <p id="modalVerifyPrompt">Describe a unique identifying detail to prove ownership:</p>
+                    <textarea id="modalProofInput" placeholder="Enter identifying physical detail..."></textarea>
+                    
+                    <div class="verify-inputs-grid">
+                        <!-- Facebook Input with Tooltip Icon -->
+                        <div class="input-field-group">
+                            <div class="input-label-row">
+                                <label for="modalSenderFbInput">Facebook Profile</label>
+                                <div class="tooltip-wrap">
+                                    <span class="info-icon">i</span>
+                                    <div class="tooltip-popover">Your Facebook profile link or username. This will only be shared with the reporter once your verification request is approved.</div>
+                                </div>
+                            </div>
+                            <input type="text" id="modalSenderFbInput" placeholder="e.g., facebook.com/username" />
+                        </div>
+
+                        <!-- Mobile Number Input with Tooltip Icon -->
+                        <div class="input-field-group">
+                            <div class="input-label-row">
+                                <label for="modalSenderPhoneInput">Mobile Number</label>
+                                <div class="tooltip-wrap">
+                                    <span class="info-icon">i</span>
+                                    <div class="tooltip-popover">Your active mobile phone number. Securely shared only upon successful handshake approval.</div>
+                                </div>
+                            </div>
+                            <input type="tel" id="modalSenderPhoneInput" placeholder="e.g., 09123456789" />
+                        </div>
+                    </div>
+
+                    <div class="verify-actions">
+                        <button type="button" id="cancelVerifyBtn" class="btn-card-secondary" style="padding:7px 12px;">Cancel</button>
+                        <button type="button" id="submitVerifyBtn" class="btn-card-match" style="padding:7px 14px;">Send Private Request</button>
+                    </div>
+                </div>
+
+                <div class="item-modal-actions">
+                    <button type="button" id="modalCloseFooterBtn" class="btn-card-secondary">Close</button>
+                    <button type="button" id="copyReportIdBtn" class="btn-card-secondary">Copy ID</button>
+                    <button type="button" id="modalPrimaryActionBtn" class="btn-card-match">Claim This Item</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </main>
+
+  <!-- Supabase SDK & Client Initialization -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+
+  <script src="layout.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>

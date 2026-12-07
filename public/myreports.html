@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Reports &amp; Alerts — Campus Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout.css" />
+    <link rel="stylesheet" href="myreports.css" />
+    <style>
+        #csuccEmailModal {
+            z-index: 10050 !important;
+        }
+
+        #ownerReturnPromptModal {
+            z-index: 10100 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Shared Navbar & Metrics Grid -->
+    <div id="navbar-slot"></div>
+
+    <main class="main-container">
+        <!-- Page Header & Quick ID Lookup -->
+        <div class="page-head">
+            <div>
+                <h1>My Reports &amp; Alerts</h1>
+                <p>Check the status of your lost items and review possible matches found on campus.</p>
+            </div>
+
+            <form id="lookup-form" class="lookup-form">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input type="text" id="lookup-input" placeholder="Track Report ID (e.g., REP-1001)" />
+                <button type="submit">Find</button>
+            </form>
+        </div>
+
+        <div id="lookup-msg" class="lookup-msg"></div>
+
+        <!-- Status Filter Pills with Archive Button on the Right -->
+        <div class="filter-tabs" role="tablist" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="filter-pill active" data-filter="all">All Reports</button>
+                <button type="button" class="filter-pill" data-filter="matched">Match Found</button>
+                <button type="button" class="filter-pill" data-filter="searching">Searching</button>
+                <button type="button" class="filter-pill" data-filter="resolved">Resolved</button>
+            </div>
+
+            <a href="archive.html" class="filter-pill" style="background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35); color: #34d399; text-decoration: none; display: flex; align-items: center; gap: 6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4" /></svg>
+                Archive
+            </a>
+        </div>
+
+        <!-- Clean Single-Column Report Cards -->
+        <section id="reports-feed" class="reports-feed"></section>
+    </main>
+
+    <!-- Plain-English Match Review Modal -->
+    <div id="review-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h2>Possible Match Found</h2>
+                <button type="button" id="close-modal-btn" class="icon-close" aria-label="Close">&times;</button>
+            </div>
+            <p class="modal-desc">
+                Compare your lost item with the item turned in on campus. If this is yours, confirm below to claim it.
+            </p>
+
+            <div id="compare-grid" class="compare-grid"></div>
+
+            <div class="modal-footer">
+                <button type="button" id="not-mine-btn" class="btn-outline">Not My Item</button>
+                <button type="button" id="confirm-claim-btn" class="btn-solid">Confirm &amp; Claim Item</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Item Details Modal -->
+    <div id="view-item-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h2 id="view-modal-title">Item Details</h2>
+                <button type="button" id="close-view-modal-btn" class="icon-close" aria-label="Close">&times;</button>
+            </div>
+            <p class="modal-desc" id="view-modal-code">Report ID</p>
+
+            <div id="view-modal-body" class="item-detail-content"></div>
+
+            <div class="modal-footer" style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" id="markReturnedModalBtn" class="btn-outline" style="border-color: rgba(52,211,153,0.4); color: #34d399; display: none;">Mark as Returned</button>
+                <button type="button" id="close-view-btn" class="btn-solid">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Report Modal -->
+    <div id="edit-item-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h2>Edit Report Record</h2>
+                <button type="button" id="close-edit-modal-btn" class="icon-close" aria-label="Close">&times;</button>
+            </div>
+            <p class="modal-desc">Update the details of your submitted report.</p>
+
+            <form id="editReportForm" style="display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+                <input type="hidden" id="edit-item-id" />
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#8b98b0; display:block; margin-bottom:4px;">ITEM TITLE</label>
+                    <input type="text" id="edit-item-title" class="lookup-form" style="width:100%; max-width:none; height:40px; background:#0b101d; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0 12px; color:#fff;" required />
+                </div>
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#8b98b0; display:block; margin-bottom:4px;">LOCATION</label>
+                    <input type="text" id="edit-item-location" class="lookup-form" style="width:100%; max-width:none; height:40px; background:#0b101d; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:0 12px; color:#fff;" required />
+                </div>
+                <div>
+                    <label style="font-size:0.75rem; font-weight:700; color:#8b98b0; display:block; margin-bottom:4px;">DESCRIPTION</label>
+                    <textarea id="edit-item-desc" rows="3" style="width:100%; background:#0b101d; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:10px 12px; color:#fff; font-family:inherit; resize:vertical;" required></textarea>
+                </div>
+                <div class="modal-footer" style="margin-top: 10px;">
+                    <button type="button" id="cancel-edit-btn" class="btn-outline">Cancel</button>
+                    <button type="submit" class="btn-solid">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Supabase SDK & Client Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <script src="layout.js"></script>
+    <script src="myreports.js"></script>
+</body>
+</html>

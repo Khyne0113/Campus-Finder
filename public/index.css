@@ -1,0 +1,746 @@
+/* ==========================================================================
+   Item Portal Styles & Animations (index.css)
+   ========================================================================== */
+
+/* --- Keyframe Animations --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes modalScaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes drawerSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+        max-height: 0;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 350px;
+    }
+}
+
+/* --- Search & Filter Toolbar --- */
+.filter-bar {
+    background-color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.4s ease forwards;
+}
+
+.search-input-wrap {
+    position: relative;
+    flex: 1 1 280px;
+    max-width: 420px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+}
+
+.search-input-wrap input {
+    width: 100%;
+    height: 40px;
+    background-color: #0b101d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 0 14px 0 38px;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.85rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .search-input-wrap input::placeholder {
+        color: #64748b;
+    }
+
+    .search-input-wrap input:focus {
+        outline: none;
+        border-color: #5b5be6;
+        box-shadow: 0 0 0 3px rgba(91, 91, 230, 0.18);
+    }
+
+.filter-dropdowns {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.select-wrap {
+    position: relative;
+}
+
+    .select-wrap select {
+        appearance: none;
+        -webkit-appearance: none;
+        height: 40px;
+        background-color: #0b101d;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b98b0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 0 36px 0 14px;
+        color: #e2e8f0;
+        font-family: inherit;
+        font-size: 0.84rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .select-wrap select:hover {
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .select-wrap select:focus {
+            outline: none;
+            border-color: #5b5be6;
+            box-shadow: 0 0 0 3px rgba(91, 91, 230, 0.18);
+        }
+
+/* --- Item Portal Cards Grid --- */
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.item-card {
+    background-color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: fadeInUp 0.45s ease forwards;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+    .item-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(129, 140, 248, 0.35);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+    }
+
+/* Card Media & Strong Blurred Preview Styles */
+.card-media {
+    position: relative;
+    height: 185px;
+    width: 100%;
+    background-color: #0b0f19;
+    overflow: hidden;
+}
+
+    .card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        background-color: #0b0f19;
+        padding: 12px;
+        display: block;
+        /* Strong base blur when not hovering */
+        filter: blur(24px);
+        transform: scale(1.15);
+        transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+/* Slightly unblur on hover (gives a subtle hint while keeping details hidden) */
+.item-card:hover .card-media img {
+    filter: blur(20px);
+    transform: scale(1.08);
+}
+
+.card-badges-left {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+}
+
+.pill-type {
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #ffffff;
+}
+
+.pill-lost {
+    background-color: #f43f5e;
+}
+
+.pill-found {
+    background-color: #10b981;
+}
+
+.pill-id {
+    background-color: rgba(11, 16, 29, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1;
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.pill-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: rgba(11, 16, 29, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(52, 211, 153, 0.38);
+    color: #34d399;
+    font-size: 0.71rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    z-index: 2;
+}
+
+/* Card Body */
+.card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+    line-height: 1.35;
+}
+
+.card-tags {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.cat-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: #a5b4fc;
+    font-size: 0.73rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+}
+
+.ai-score {
+    font-size: 0.73rem;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.card-desc {
+    font-size: 0.83rem;
+    color: #94a3b8;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    flex: 1;
+    /* Truncate text preview on card */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Card Metadata */
+.card-meta {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    padding-top: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: #8b98b0;
+}
+
+.meta-line {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.meta-line-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.meta-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.meta-time {
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+/* Card Action Buttons */
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-card-secondary,
+.btn-card-match {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+    .btn-card-secondary:active,
+    .btn-card-match:active {
+        transform: scale(0.97);
+    }
+
+.btn-card-secondary {
+    flex: 1;
+    background-color: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+}
+
+    .btn-card-secondary:hover {
+        background-color: #283548;
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-card-secondary.full-width {
+        width: 100%;
+    }
+
+.btn-card-match {
+    background-color: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    color: #34d399;
+}
+
+    .btn-card-match:hover {
+        background-color: rgba(16, 185, 129, 0.22);
+        border-color: rgba(16, 185, 129, 0.45);
+    }
+
+/* ==========================================================================
+   View Item Details Modal (Animated Entrance)
+   ========================================================================== */
+.item-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(5, 8, 17, 0.8);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1200;
+    padding: 16px;
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+    .item-modal-backdrop.open {
+        display: flex;
+        opacity: 1;
+    }
+
+.item-modal-card {
+    background-color: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+    margin: auto;
+    animation: modalScaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.item-modal-media {
+    position: relative;
+    height: 210px;
+    flex-shrink: 0;
+    background-color: #0b0f19;
+}
+
+.item-modal-body {
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+    .item-modal-body::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .item-modal-body::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+    }
+
+    .item-modal-body::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 999px;
+    }
+
+        .item-modal-body::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+.item-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+    .item-modal-header h2 {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #ffffff;
+    }
+
+.item-modal-desc {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    line-height: 1.55;
+}
+
+.item-modal-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.meta-box {
+    background-color: #0b101d;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.meta-box-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #8b98b0;
+}
+
+.meta-box strong {
+    font-size: 0.85rem;
+    color: #f8fafc;
+}
+
+/* Verification Handshake Form Drawer with Slide Animation */
+.verify-drawer {
+    background-color: #0b101d;
+    border: 1px solid rgba(91, 91, 230, 0.3);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+    box-sizing: border-box;
+    animation: drawerSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+    .verify-drawer h4 {
+        font-size: 0.9rem;
+        color: #a5b4fc;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .verify-drawer p {
+        font-size: 0.82rem;
+        color: #94a3b8;
+        line-height: 1.45;
+        margin: 0;
+    }
+
+    .verify-drawer textarea,
+    .verify-drawer input {
+        width: 100%;
+        background-color: #111827;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 10px 12px;
+        color: #fff;
+        font-family: inherit;
+        font-size: 0.84rem;
+        outline: none;
+        box-sizing: border-box;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .verify-drawer textarea:focus,
+        .verify-drawer input:focus {
+            border-color: #5b5be6;
+            box-shadow: 0 0 0 3px rgba(91, 91, 230, 0.15);
+        }
+
+    .verify-drawer textarea {
+        resize: vertical;
+        min-height: 70px;
+    }
+
+.verify-inputs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.input-field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .input-label-row label {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #94a3b8;
+    }
+
+.tooltip-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.info-icon {
+    width: 16px;
+    height: 16px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #cbd5e1;
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-style: italic;
+    font-family: serif;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+    .info-icon:hover {
+        background-color: #ffffff;
+        color: #0b101d;
+        border-color: #ffffff;
+        transform: scale(1.1);
+    }
+
+.tooltip-popover {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+    width: 210px;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-size: 0.74rem;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 8px 10px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    z-index: 99;
+    pointer-events: none;
+}
+
+    .tooltip-popover::after {
+        content: '';
+        position: absolute;
+        top: 100%;
+        right: 6px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #ffffff transparent transparent transparent;
+    }
+
+.tooltip-wrap:hover .tooltip-popover {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.verify-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.item-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+}
+
+.icon-close {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+    .icon-close:hover {
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.08);
+        transform: rotate(90deg);
+    }
+
+@media (max-width: 1024px) {
+    .portal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .search-input-wrap {
+        max-width: 100%;
+    }
+
+    .filter-dropdowns {
+        width: 100%;
+    }
+
+    .select-wrap {
+        flex: 1 1 160px;
+    }
+
+        .select-wrap select {
+            width: 100%;
+        }
+}
+
+@media (max-width: 680px) {
+    .portal-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 540px) {
+    .item-modal-meta-grid,
+    .verify-inputs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Framed Text Box for Description inside View Details Modal */
+.modal-desc-box {
+    background-color: #0b101d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .modal-desc-box .item-modal-desc {
+        margin: 0;
+        max-height: 110px;
+        overflow-y: auto;
+        font-size: 0.86rem;
+        color: #e2e8f0;
+        line-height: 1.55;
+    }

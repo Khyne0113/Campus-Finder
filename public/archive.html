@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Archived Items — Campus Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout.css" />
+    <link rel="stylesheet" href="archive.css" />
+    <link rel="stylesheet" href="myreports.css" />
+</head>
+<body>
+
+    <!-- Shared Navbar & Metrics Grid -->
+    <div id="navbar-slot"></div>
+
+    <main class="main-container">
+        <!-- Page Header -->
+        <div class="page-head" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+                <h1>Archived Items &amp; Handover History</h1>
+                <p>Review all successfully returned and resolved items archived under your account.</p>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <a href="myreports.html" class="filter-pill" style="background: rgba(99, 102, 241, 0.12); border-color: rgba(99, 102, 241, 0.35); color: #818cf8; text-decoration: none; display: flex; align-items: center; gap: 6px;">
+                    &larr; Back to My Reports
+                </a>
+            </div>
+        </div>
+
+        <!-- Archive Toolbar: Sorting & Selection Mode -->
+        <div class="archive-toolbar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; background: #111827; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 600;">Sort By:</span>
+                <select id="archive-sort-select" style="background: #0b101d; color: #f8fafc; border: 1px solid rgba(255,255,255,0.12); padding: 7px 12px; border-radius: 8px; font-size: 0.85rem; outline: none; cursor: pointer;">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="title">Title (A-Z)</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <button type="button" id="toggle-select-mode-btn" class="filter-pill" style="background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.12); color: #e2e8f0; cursor: pointer;">
+                    Select Items
+                </button>
+                <button type="button" id="delete-selected-btn" class="filter-pill" style="background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.35); color: #f87171; display: none; cursor: pointer;">
+                    Delete Selected (<span id="selected-count">0</span>)
+                </button>
+            </div>
+        </div>
+
+        <!-- Clean Single-Column Archive Cards Feed -->
+        <section id="archive-feed" class="reports-feed"></section>
+    </main>
+
+    <!-- View Item Details Modal -->
+    <div id="view-item-modal" class="modal-backdrop">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h2 id="view-modal-title">Item Details</h2>
+                <button type="button" id="close-view-modal-btn" class="icon-close" aria-label="Close">&times;</button>
+            </div>
+            <p class="modal-desc" id="view-modal-code">Report ID</p>
+
+            <div id="view-modal-body" class="item-detail-content"></div>
+
+            <div class="modal-footer" style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" id="close-view-btn" class="btn-solid">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase SDK & Client Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <script src="layout.js"></script>
+    <script src="archive.js"></script>
+</body>
+</html>

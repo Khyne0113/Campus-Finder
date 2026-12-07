@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Item Matching — Campus Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="layout.css" />
+    <link rel="stylesheet" href="ItemMatching.css" />
+</head>
+<body>
+
+    <!-- Shared Navbar & Metrics Grid -->
+    <div id="navbar-slot"></div>
+
+    <main class="main-container">
+        <!-- Engine Header Banner -->
+        <section class="engine-banner">
+            <div>
+                <span class="badge-tag">🤖 SMART AI MATCHING ASSISTANT</span>
+                <h1>Find Matching Lost & Found Items</h1>
+                <p>Select any lost item below. Our smart matching system will automatically compare titles, descriptions, and locations to find potential matches.</p>
+            </div>
+            <div class="engine-specs">
+                <div>
+                    <small>MATCHING ENGINE</small>
+                    <strong>Smart Text & Location</strong>
+                </div>
+                <div>
+                    <small>LOCATION BONUS</small>
+                    <strong class="text-emerald">+15% Same Spot Bonus</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 1: Lost Item Selector -->
+        <section class="selector-panel">
+            <h3>STEP 1: SELECT A LOST ITEM REPORT TO FIND MATCHES:</h3>
+            <div id="lost-items-grid" class="lost-grid"></div>
+        </section>
+
+        <!-- Step 2: Candidate Results Header + Filter -->
+        <div class="match-controls">
+            <h2 id="match-heading">Potential Matches</h2>
+            <div class="match-controls-right">
+                <span id="candidate-count" class="muted-text"></span>
+                <label class="filter-toggle">
+                    <input type="checkbox" id="hide-zero-toggle" />
+                    Hide zero matches
+                </label>
+            </div>
+        </div>
+
+        <section id="candidates-list" class="candidates-list"></section>
+    </main>
+
+    <!-- Verify & Claim Modal -->
+    <div id="claim-modal-backdrop" class="claim-modal-backdrop">
+        <div class="claim-modal">
+            <h3>Verify &amp; Resolve Item Match</h3>
+            <p class="modal-subtitle">
+                Confirm that this found item matches the lost report. Both records will be updated as <strong>Resolved</strong>.
+            </p>
+            <div id="claim-compare-body" class="claim-compare"></div>
+            <div class="claim-actions">
+                <button type="button" id="cancel-claim-btn" class="btn-secondary">Cancel</button>
+                <button type="button" id="confirm-claim-btn" class="btn-primary">Confirm &amp; Mark Resolved</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="layout.js"></script>
+    <script src="ItemMatching.js"></script>
+</body>
+</html>

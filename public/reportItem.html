@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Item — Campus Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="layout.css" />
+    <link rel="stylesheet" href="reportItem.css" />
+</head>
+<body>
+
+    <!-- Shared Navbar Only (Metrics hidden on Report Item page via data-hide-metrics) -->
+    <div id="navbar-slot" data-hide-metrics="true"></div>
+
+    <main class="main-container">
+        <section class="form-wrapper">
+            <div class="form-card">
+                <div class="form-header">
+                    <div class="form-header-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M8 12h8" />
+                            <path d="M12 8v8" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="form-title">Submit Lost or Found Item Report</h1>
+                        <p class="form-subtitle">Fill in details. Our integrated NLP machine learning model will automatically predict the category.</p>
+                    </div>
+                </div>
+
+                <form id="reportForm">
+                    <!-- Report Type Switcher -->
+                    <div class="form-group">
+                        <label class="field-label">REPORT TYPE</label>
+                        <div class="type-toggle-grid" role="group" aria-label="Report Type">
+                            <button type="button" class="type-btn active-lost" data-report-type="lost">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" x2="12" y1="8" y2="12" />
+                                    <line x1="12" x2="12.01" y1="16" y2="16" />
+                                </svg>
+                                <span>I Lost Something</span>
+                            </button>
+
+                            <button type="button" class="type-btn" data-report-type="found">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                                <span>I Found Something</span>
+                            </button>
+                        </div>
+                        <input type="hidden" id="reportTypeInput" name="reportType" value="lost" />
+                    </div>
+
+                    <!-- Live ML Similarity Matches -->
+                    <div class="form-group" id="mlMatchesSection" style="display: none;">
+                        <label class="field-label">POTENTIAL SIMILAR ITEMS (TF-IDF COSINE MATCH)</label>
+                        <div id="mlMatchesList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                    </div>
+
+                    <!-- Item Title -->
+                    <div class="form-group">
+                        <label class="field-label" for="itemTitle">ITEM TITLE *</label>
+                        <input type="text"
+                               id="itemTitle"
+                               name="itemTitle"
+                               class="text-input"
+                               placeholder="e.g. Silver MacBook Laptop or Black Leather Wallet"
+                               required />
+                    </div>
+
+                    <!-- Campus Location -->
+                    <div class="form-group">
+                        <label class="field-label" for="campusLocation">CAMPUS LOCATION / FACILITY *</label>
+                        <input type="text"
+                               id="campusLocation"
+                               name="campusLocation"
+                               class="text-input"
+                               placeholder="e.g. Science Library Room 204, Cafeteria Lounge, Gymnasium"
+                               required />
+                    </div>
+
+                    <!-- Detailed Description -->
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label class="field-label" for="itemDescription">DETAILED DESCRIPTION *</label>
+                            <button type="button" class="ml-classify-btn" id="mlClassifyBtn">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                                </svg>
+                                <span>Run ML Auto-Classify</span>
+                            </button>
+                        </div>
+                        <textarea id="itemDescription"
+                                  name="itemDescription"
+                                  class="textarea-input"
+                                  rows="4"
+                                  placeholder="Provide specific features, brand, colors, unique stickers, condition, or contents. The ML model uses these keywords to auto-classify and match!"
+                                  required></textarea>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label class="field-label" for="itemCategory">
+                            CATEGORY <span class="label-accent">(AUTO-PREDICTED BY ML MODEL)</span>
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="itemCategory" name="itemCategory" class="select-input" required>
+                                <option value="" selected>Select category</option>
+                                <option value="electronics">Electronics &amp; Tech</option>
+                                <option value="wallets-bags">Wallets, Bags &amp; Accessories</option>
+                                <option value="ids-keys">ID Cards &amp; Keys</option>
+                                <option value="books">Books &amp; Study Materials</option>
+                                <option value="clothing">Clothing &amp; Wearables</option>
+                                <option value="personal-gear">Bottles &amp; Personal Gear</option>
+                            </select>
+                            <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Two-Column Contact Row -->
+                    <div class="two-col-grid">
+                        <div class="form-group">
+                            <label class="field-label" for="reporterName">YOUR NAME</label>
+                            <input type="text"
+                                   id="reporterName"
+                                   name="reporterName"
+                                   class="text-input"
+                                   placeholder="e.g. Jordan Smith" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="field-label" for="campusEmail">CAMPUS EMAIL</label>
+                            <input type="email"
+                                   id="campusEmail"
+                                   name="campusEmail"
+                                   class="text-input"
+                                   placeholder="@csucc.edu.ph" />
+                        </div>
+                    </div>
+
+                    <!-- Photo Attachment Dropzone -->
+                    <div class="form-group">
+                        <label class="field-label" id="photoLabel" for="photoInput">ITEM PHOTO ATTACHMENT (OPTIONAL)</label>
+                        <label class="dropzone" id="photoDropzone" for="photoInput">
+                            <input type="file" id="photoInput" accept=".jpg,.jpeg,.png" hidden />
+                            <div class="dropzone-default" id="dropzoneDefault">
+                                <svg class="upload-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 13v8" />
+                                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+                                    <path d="m8 17 4-4 4 4" />
+                                </svg>
+                                <p class="dropzone-title">Click to upload photo or drag &amp; drop</p>
+                                <p class="dropzone-sub">Simulated Supabase Storage Upload (.jpg, .png)</p>
+                            </div>
+                            <div class="dropzone-selected hidden" id="dropzoneSelected">
+                                <img id="photoPreviewImg"
+                                     alt="Uploaded item preview"
+                                     style="max-width: 100%; max-height: 190px; width: auto; height: auto; object-fit: contain; border-radius: 10px; display: block; margin: 0 auto 8px;" />
+                                <span class="selected-file-name" id="selectedFileName" style="font-size: 0.78rem; opacity: 0.8;">Click or drag to change photo</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="submit-btn">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                        <span>Submit Report to Database</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom UI Modal Overlay with Animation Support -->
+    <div id="customModal" aria-hidden="true" style="position:fixed; inset:0; background:rgba(5,8,17,0.85); backdrop-filter:blur(4px); display:none; align-items:center; justify-content:center; z-index:3000; padding:20px;">
+        <div role="dialog" aria-modal="true" style="background:#111827; border:1px solid rgba(255,255,255,0.12); border-radius:18px; max-width:400px; width:100%; padding:26px; box-shadow:0 24px 48px rgba(0,0,0,0.6); font-family:inherit; text-align:center;">
+            <div id="modalIconWrapper" style="width:46px; height:46px; border-radius:12px; margin:0 auto 16px; display:flex; align-items:center; justify-content:center;">
+                <!-- Dynamically injected icon -->
+            </div>
+            <h3 id="modalTitle" style="font-size:1.15rem; font-weight:800; color:#ffffff; margin:0 0 8px;"></h3>
+            <p id="modalMessage" style="font-size:0.86rem; color:#94a3b8; line-height:1.5; margin:0 0 22px;"></p>
+            <button type="button" id="modalActionBtn" style="width:100%; padding:11px; border-radius:10px; font-family:inherit; font-size:0.86rem; font-weight:700; cursor:pointer; border:none; transition:opacity 0.2s ease;">
+                Got It
+            </button>
+        </div>
+    </div>
+
+    <!-- Supabase SDK & Client Initialization -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+
+    <!-- Correctly loaded JavaScript script tags -->
+    <script src="layout.js"></script>
+    <script src="reportItem.js"></script>
+</body>
+</html>
